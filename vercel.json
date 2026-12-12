@@ -1,0 +1,10 @@
+{
+  "installCommand": "npm run install:all",
+  "buildCommand": "npm run build --prefix client",
+  "outputDirectory": "client/dist",
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "server/seed/timetable.json"
+    }
+  }
+}

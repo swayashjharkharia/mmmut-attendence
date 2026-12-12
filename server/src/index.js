@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { db, initDatabase } from './db/database.js';
 import { seedTimetable } from './scripts/seedTimetable.js';
 import authRoutes from './routes/auth.js';
@@ -44,6 +46,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal server error.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`MMMUT Attendance API running on http://localhost:${PORT}`);
-});
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  app.listen(PORT, () => {
+    console.log(`MMMUT Attendance API running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;

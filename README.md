@@ -69,6 +69,19 @@ A full-stack, responsive, animated attendance tracker built for students of **M.
    - Frontend: http://localhost:5173
    - Backend API: http://localhost:5000
 
+## Deploying to Vercel
+
+Set the Vercel project **Root Directory** to the repository root. Vercel installs the root, client, and server dependencies, builds `client/`, and discovers the `api/[...path].js` function for `/api/*` requests. The Vercel function serves the existing Express routes, including signup, login, timetable, and attendance. The frontend uses same-origin `/api/...` requests, so no `VITE_API_URL` is needed.
+
+Add these environment variables in **Vercel Settings → Environment Variables** (for Production, and Preview if you use it):
+
+- `JWT_SECRET`: a long, random secret used to sign login tokens.
+- `DB_PATH`: `/tmp/mmmut_attendance.db` so the function can create its SQLite database in Vercel's writable temporary directory.
+
+Redeploy after setting the variables. Verify `https://<your-deployment>/api/health` returns JSON with `"status":"ok"`; then try signing up and logging in from the deployed site.
+
+**SQLite persistence warning:** Vercel's `/tmp` storage is temporary and isolated to a function instance. Accounts and attendance are not guaranteed to survive cold starts or be shared between instances. Use a persistent external database (or host the Express server on a persistent backend with durable storage) before relying on this deployment for real student data.
+
 ## Importing Your Full Timetable
 
 All **20 MMMUT Even Sem 2026-27 schedules** (`CED Sec A/B`, `CSED Sec A/B/C/D`, `ChED Sec A`, `EED Sec A/B`, `ECED Sec A/B/C`, `ECE(IOT) Sec A`, `MED Sec A/B`, `BBA Sec A/B`, `B.Pharm Sec A`, and `IT Sec A/B` — 577 entries total) are pre-parsed and seeded in `server/seed/timetable.json`.
